@@ -20,3 +20,22 @@ updates:
         update-types:
           - "version-update:semver-minor"
           - "version-update:semver-patch"
+  - package-ecosystem: "npm"
+    directory: "/examples"
+    schedule:
+      interval: "weekly"
+    target-branch: "master"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependabot"
+      - "npm"
+    groups:
+      npm:
+        patterns:
+          - "*"
+    ignore:
+      # Major-only: skip minor/patch version updates; security updates still apply.
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
