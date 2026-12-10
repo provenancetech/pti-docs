@@ -4,9 +4,9 @@ slug: "using-sdks"
 excerpt: ""
 hidden: false
 createdAt: "Fri Dec 13 2024 14:10:24 GMT+0000 (Coordinated Universal Time)"
-updatedAt: "Mon Dec 09 2024 19:53:57 GMT+0000 (Coordinated Universal Time)"
+updatedAt: "2026-12-09T20:05:52.000Z"
 ---
-If you use our language-specific SDKs, you don't have to worry about the signature mechanism, as it is directly handled by the SDK
+If you use our language-specific SDKs, you don't have to worry about the signature mechanism, as it is directly handled by the SDK.
 
 ```java SDK intialization
  PTIClient sdk = new PTIClientBuilder().ptiClientId(clientId)
@@ -17,4 +17,4 @@ If you use our language-specific SDKs, you don't have to worry about the signatu
 
 If you want to do plain server-side HTTP calls, you need to look at the signed requests.
 
-You can find our language specific sdks [here](https://github.com/provenancetech/pti-platform-sdks)
+You can find our language specific SDKs [here.](https://github.com/provenancetech/pti-platform-sdks)

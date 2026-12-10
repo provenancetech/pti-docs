@@ -4,10 +4,10 @@ slug: "status-codes"
 excerpt: ""
 hidden: false
 createdAt: "Fri Dec 13 2024 14:10:24 GMT+0000 (Coordinated Universal Time)"
-updatedAt: "Fri Dec 06 2024 19:42:40 GMT+0000 (Coordinated Universal Time)"
+updatedAt: "2025-09-16T21:02:49.000Z"
 ---
-Fiant uses conventional HTTP response codes to indicate the success or failure of an API request.  
-In general, codes in the 2xx range indicate success. Codes in the 4xx range indicate an error.  
+Fiant uses conventional HTTP response codes to indicate the success or failure of an API request.\
+In general, codes in the 2xx range indicate success. Codes in the 4xx range indicate an error.\
 Codes in the 5xx range indicate an error with Fiant servers (these are rare and should not happen).
 
 The following table details the meaning of the various codes that can be returned by the API:
@@ -16,7 +16,7 @@ The following table details the meaning of the various codes that can be returne
 | ---- | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 200  | OK                   | Everything worked as expected.                                                                                                                                                               |
 | 201  | Created              | The request has been fulfilled and has resulted in one or more new resources being created.                                                                                                  |
-| 202  | Accepted             | The request has been accepted for processing, but the processing has not been completed. You _might_ get a response back on your Webhook eventually.                                         |
+| 202  | Accepted             | The request has been accepted for processing, but the processing has not been completed. You *might* get a response back on your Webhook eventually.                                         |
 | 400  | Bad Request          | The request was unacceptable, often due to missing a required parameter.                                                                                                                     |
 | 401  | Unauthorized         | No valid Signature or Token provided.                                                                                                                                                        |
 | 402  | Request Failed       | The parameters were valid but the request failed.                                                                                                                                            |

@@ -4,21 +4,45 @@ slug: "wire-deposits"
 excerpt: ""
 hidden: false
 createdAt: "Fri Dec 13 2024 14:10:24 GMT+0000 (Coordinated Universal Time)"
-updatedAt: "Thu Dec 19 2024 20:23:51 GMT+0000 (Coordinated Universal Time)"
+updatedAt: "2026-12-04T20:49:17.000Z"
 ---
-In order to let your users deposit funds via Wire, we allow you to generate **unique** Virtual Bank Accounts for any USD Wallet. To do this, you need to use our [create VBA endpoint](https://fiant.readme.io/reference/createwalletvirtualbankaccount).
+Fiant enables users to fund their `USD` wallets via externally originated **Wire transfer&#x20;**&#x64;eposits by provisioning a dedicated **Virtual Bank Account (VBA)** on the user's wallet.
 
-Once you've generated a VBA for your user's USD Wallet, you will be able to provide the Deposit Instructions for that Bank Account to your User using your own UI.
+***
 
-Finally, whenever a Wire is received into that Bank Account, it will be automatically credited to your User's wallet and you will receive a Webhook notifying you about it.
+## Creating a Virtual Bank Account
 
-[block:tutorial-tile]
-{
-  "backgroundColor": "#018FF4",
-  "emoji": "💰",
-  "id": "675c779ea404af004826d4fe",
-  "link": "https://fiant.readme.io/v999/recipes/wire-deposit",
-  "slug": "wire-deposit",
-  "title": "Wire Deposit"
-}
-[/block]
+A **Virtual Bank Account** assigns unique routing and account numbers directly to a user's `USD` wallet. Once created, the user can initiate a **Wire transfer** from any external bank account using those routing and account details.
+
+### Prerequisites
+
+1. The user must be created (`POST /v1/users`) and approved for the KYC tier required for fiat wire  deposits (see [User Assessment](https://developers.platform.fiant.io/v1.0.209/docs/user-assessment-2)).
+2. The user must have an active `USD` wallet (`POST /v1/users/{userId}/wallets`).
+
+### Step-by-Step Workflow
+
+1. **Provision the Virtual Bank Account:**
+   Call the [Create a virtual bank account for a Wallet](https://developers.platform.fiant.io/v1.0.209/reference/createwalletvirtualbankaccount) endpoint.
+   ```http
+   POST /v1/users/{userId}/wallets/{walletId}/virtual-bank-account
+   ```
+2. **Display Account Details to the User:**
+   Present the returned routing number, account number, account type, and beneficiary/bank details in your application UI.
+3. **User Initiates External Transfer:**<br />The user initiates a **Domestic Wire** from their external banking portal to the provided Virtual Bank Account details.
+4. **Automatic Settlement & Webhook Notification:**
+   When Fiant's banking partner receives the incoming funds, Fiant automatically credits the user's `USD` wallet (`available` balance) and sends a `TRANSACTION_STATUS` webhook to your server:
+   * `transactionType`: `"DEPOSIT"`
+   * `status`: `"SETTLED"`
+
+***
+
+## Lifecycle & Settlement Notes
+
+* **No Return Risk (Wires):** Incoming wire transfers settle immediately upon receipt without a `CLEARING_FUNDS` hold period.
+* **Name Matching:** Ensure the user instructs their originating bank to send funds from an account titled in the same legal name as their verified Fiant user profile to avoid compliance holds or rejections.
+
+<Recipe slug="wire-deposit" title="Wire Deposit" />
+
+<br />
+
+<br />
