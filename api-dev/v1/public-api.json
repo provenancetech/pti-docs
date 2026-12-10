@@ -64,8 +64,8 @@
                 "$ref" : "#/components/schemas/userTokenRequest"
               },
               "example" : {
-                "url" : "https://api.staging.fiant.io/v1/user/3121df47-7a05-4b42-9db3-d1ff8a29abf0/transactions/36dbe68f-2747-41c6-8748-559588fd3248",
-                "method" : "GET"
+                "url" : "/users/assessments",
+                "method" : "POST"
               }
             }
           },
@@ -8189,8 +8189,8 @@
         },
         "additionalProperties" : false,
         "example" : {
-          "url" : "https://api.staging.fiant.io/v1/user/3121df47-7a05-4b42-9db3-d1ff8a29abf0/transactions/36dbe68f-2747-41c6-8748-559588fd3248",
-          "method" : "GET"
+          "url" : "/users/assessments",
+          "method" : "POST"
         }
       },
       "walletCreation" : {
