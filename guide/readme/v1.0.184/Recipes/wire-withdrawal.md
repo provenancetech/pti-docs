@@ -30,7 +30,7 @@ sdk.executeTransaction().withdrawal(executeWithdrawalTransaction);
 curl --location 'https://api.staging.fiant.io/v1/transactions/withdrawals' \
 --header 'x-pti-request-id;' \
 --header 'x-pti-scenario-id: x_ebq_oofr260yvikz7lymdajw-w529rh2pqmu_sbhboe7_4-wki7q58qge4f' \
---header 'x-pti-client-id: 9857ef90-22f7-4904-9085-df76ecbce59c' \
+--header 'x-pti-client-id: 00000000-0000-0000-0000-000000000000' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'x-pti-signature;' \

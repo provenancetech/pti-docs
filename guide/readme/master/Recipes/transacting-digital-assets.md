@@ -39,7 +39,7 @@ DigitalItem digitalItem = DigitalItem.builder().
 
 ```curl
 curl --location 'https://api.staging.fiant.io/v1/users/seller_id/wallets' \
---header 'x-pti-client-id: 9857ef90-22f7-4904-9085-df76ecbce59c' \
+--header 'x-pti-client-id: 00000000-0000-0000-0000-000000000000' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' 
 --header 'x-pti-signature;' \
@@ -51,7 +51,7 @@ curl --location 'https://api.staging.fiant.io/v1/users/seller_id/wallets' \
 }'
 
 curl --location 'https://api.staging.fiant.io/v1/users/buyer_id/wallets' \
---header 'x-pti-client-id: 9857ef90-22f7-4904-9085-df76ecbce59c' \
+--header 'x-pti-client-id: 00000000-0000-0000-0000-000000000000' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Date;' \
@@ -64,7 +64,7 @@ curl --location 'https://api.staging.fiant.io/v1/users/buyer_id/wallets' \
 }'
 
 curl --location 'https://api.staging.fiant.io/v1/users/creator_id/wallets' \
---header 'x-pti-client-id: 9857ef90-22f7-4904-9085-df76ecbce59c' \
+--header 'x-pti-client-id: 00000000-0000-0000-0000-000000000000' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Date;' \
@@ -84,7 +84,7 @@ sdk.marketplace().createDigitalItems(creator.getId(), List.of(digitalItem));
 
 ```curl
 curl --location 'https://api.staging.fiant.io/v1/users/seller_id/digital-items' \
---header 'x-pti-client-id: 9857ef90-22f7-4904-9085-df76ecbce59c' \
+--header 'x-pti-client-id: 00000000-0000-0000-0000-000000000000' \
 --header 'x-pti-role: CLIENT' \
 --header 'x-pti-signature: ' \
 --header 'x-pti-request-id: 4f8128ae-0148-4345-ae0a-c376e083d538' \
@@ -116,7 +116,7 @@ sdk.marketplace().digitalItemBuy(executeBuyTransaction);
 
 ```curl
 curl --location 'https://api.staging.fiant.io/v1/transactions/purchases' \
---header 'x-pti-client-id: 9857ef90-22f7-4904-9085-df76ecbce59c' \
+--header 'x-pti-client-id: 00000000-0000-0000-0000-000000000000' \
 --header 'x-pti-role: CLIENT' \
 --header 'x-pti-signature: ' \
 --header 'x-pti-request-id: 2f8128ae-0148-4345-ae0a-c376e083d538' \
@@ -213,7 +213,7 @@ sdk.marketplace().digitalItemSell(executeSellTransaction);
 
 ```curl
 curl --location 'https://api.staging.fiant.io/v1/transactions/sales' \
---header 'x-pti-client-id: 9857ef90-22f7-4904-9085-df76ecbce59c' \
+--header 'x-pti-client-id: 00000000-0000-0000-0000-000000000000' \
 --header 'x-pti-signature: ' \
 --header 'x-pti-request-id: 3f8128ae-0148-4345-ae0a-c376e083d538' \
 --header 'x-pti-scenario-id: acme_sell' \
@@ -311,20 +311,20 @@ sdk.wallets().getWallet("00000000-00000000-00000000-00000000", "client_fees").
 
 ```curl
 curl --location 'https://api.staging.fiant.io/v1/users/00000000-00000000-00000000-00000000/wallets/client_fees' \
---header 'x-pti-client-id: 9857ef90-22f7-4904-9085-df76ecbce59c' \
+--header 'x-pti-client-id: 00000000-0000-0000-0000-000000000000' \
 --header 'x-pti-signature: ' \
 --header 'x-pti-request-id: 1f8128ae-0148-4345-ae0a-c376e083d538' \
 --header 'Content-Type: application/json; charset=utf-8'
 
 
 curl --location 'https://api.staging.fiant.io/v1/users/seller_id/wallets/1ede814a-a698-44ba-9050-da23e99de7ee' \
---header 'x-pti-client-id: 9857ef90-22f7-4904-9085-df76ecbce59c' \
+--header 'x-pti-client-id: 00000000-0000-0000-0000-000000000000' \
 --header 'x-pti-signature: ' \
 --header 'x-pti-request-id: 2f8128ae-0148-4345-ae0a-c376e083d538' \
 --header 'Content-Type: application/json; charset=utf-8'
 
 curl --location 'https://api.staging.fiant.io/v1/users/buyer_id/wallets/999e814a-a698-44ba-9050-da23e99de7ee' \
---header 'x-pti-client-id: 9857ef90-22f7-4904-9085-df76ecbce59c' \
+--header 'x-pti-client-id: 00000000-0000-0000-0000-000000000000' \
 --header 'x-pti-signature: ' \
 --header 'x-pti-request-id: 3f8128ae-0148-4345-ae0a-c376e083d538' \
 --header 'Content-Type: application/json; charset=utf-8'
@@ -336,7 +336,7 @@ sdk.marketplace().getDigitalItems(buyer.getId());//The new item will be in there
 ```
 ```curl
 curl --location 'https://api.staging.fiant.io/v1/users/buyer_id/digital-items' \
---header 'x-pti-client-id: 9857ef90-22f7-4904-9085-df76ecbce59c' \
+--header 'x-pti-client-id: 00000000-0000-0000-0000-000000000000' \
 --header 'x-pti-signature: ' \
 --header 'x-pti-request-id: 4f8128ae-0148-4345-ae0a-c376e083d538' \
 --header 'Content-Type: application/json; charset=utf-8'
