@@ -5818,7 +5818,9 @@ components:
         Status of a transaction request. PROCESSED means the request was aggregated
         and executed by platform processing (e.g. a staking batch position created
         through Fireblocks); a stake request in PROCESSED can no longer be canceled.
-        PROCESSED is only ever produced by the platform — clients cannot set it.
+        STAKED and UNSTAKED mean the staking position finished its warm-up or
+        cool-down period. These statuses are only produced by the platform —
+        clients cannot set them.
       enum:
         - PENDING
         - ERROR
@@ -5836,7 +5838,11 @@ components:
         - REFUNDED
         - RETURNED
         - PENDING_SETTLEMENT
+        - CLEARING_FUNDS
+        - REVERSED
         - PROCESSED
+        - STAKED
+        - UNSTAKED
     actionStatus:
       type: object
       additionalProperties: false
@@ -5925,9 +5931,9 @@ components:
       additionalProperties: false
       example:
         resourceType: TRANSACTION_STATUS
-        clientId: 00000000-0000-0000-0000-000000000000
+        clientId: 4121df47-7a05-4b42-9db3-d1ff8a29abf0
         userId: 5121df47-7a05-4b42-9db3-d1ff8a29abf0
-        transactionGroupId: 00000000-0000-0000-0000-000000000000
+        transactionGroupId: 4121df47-7a05-4b42-9db3-d1ff8a29abf0
         requestId: 3121df47-7a05-4b42-9db3-d1ff8a29abf0
         status: REFUSED
         date: '2021-09-01T00:00:00.000Z'
@@ -5998,7 +6004,7 @@ components:
         status changes from the value initially recorded in the system.
       example:
         resourceType: USER_UPDATE
-        clientId: 00000000-0000-0000-0000-000000000000
+        clientId: 4121df47-7a05-4b42-9db3-d1ff8a29abf0
         userId: 5121df47-7a05-4b42-9db3-d1ff8a29abf0
         statusReason: FRAUD_SUSPICION
         status: BLOCKED
@@ -6046,10 +6052,10 @@ components:
       example:
         resourceType: TRANSACTION_ASSESSMENT
         date: '2021-09-01T00:00:00.000Z'
-        clientId: 00000000-0000-0000-0000-000000000000
+        clientId: 4121df47-7a05-4b42-9db3-d1ff8a29abf0
         userId: 5121df47-7a05-4b42-9db3-d1ff8a29abf0
         requestId: 3121df47-7a05-4b42-9db3-d1ff8a29abf0
-        transactionGroupId: 00000000-0000-0000-0000-000000000000
+        transactionGroupId: 4121df47-7a05-4b42-9db3-d1ff8a29abf0
         assessment: STOP
         risk: HIGH_RISK
         amount: 100
@@ -6225,7 +6231,7 @@ components:
           $ref: '#/components/schemas/kycProviderResponseCode'
       example:
         resourceType: USER_ASSESSMENT
-        clientId: 00000000-0000-0000-0000-000000000000
+        clientId: 4121df47-7a05-4b42-9db3-d1ff8a29abf0
         userId: 5121df47-7a05-4b42-9db3-d1ff8a29abf0
         requestId: 3121df47-7a05-4b42-9db3-d1ff8a29abf0
         assessment: REFUSED
