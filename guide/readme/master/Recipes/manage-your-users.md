@@ -10,7 +10,7 @@ sdk.collectUserData().addAUser(OneOfUserSubTypes.person(person));
 
 ```curl
 curl --location 'https://api.staging.fiant.io/v1/users' \
---header 'x-pti-client-id: 9857ef90-22f7-4904-9085-df76ecbce59c' \
+--header 'x-pti-client-id: 00000000-0000-0000-0000-000000000000' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Date;' \
@@ -34,7 +34,7 @@ sdk.collectUserData().mergeUserInfo(OneOfUserSubTypes.person(personUpdate));
 
 ```curl
 curl --location --request PATCH 'https://api.staging.fiant.io/v1/users' \
---header 'x-pti-client-id: 9857ef90-22f7-4904-9085-df76ecbce59c' \
+--header 'x-pti-client-id: 00000000-0000-0000-0000-000000000000' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Date;' \
@@ -62,7 +62,7 @@ sdk.collectUserData().getUser(person.getId());
 
 ```curl
 curl --location 'https://api.staging.fiant.io/v1/users/22232f61-91cc-4204-ab1e-1f308676f603' \
---header 'x-pti-client-id: 9857ef90-22f7-4904-9085-df76ecbce59c' \
+--header 'x-pti-client-id: 00000000-0000-0000-0000-000000000000' \
 --header 'Accept: application/json' \
 --header 'Date;' \
 --header 'x-pti-signature;'

@@ -1,7 +1,7 @@
 window.fiantAsyncInit = function() {
     console.log("Initializing Fiant Global Config");
     Fiant.init({
-        clientId: "3450582c-1955-11eb-adc1-0242ac120002",
+        clientId: "00000000-0000-0000-0000-000000000000",
         generateTokenPath: "/api/generateToken"
     });
 }

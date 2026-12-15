@@ -10,7 +10,7 @@ sdk.collectUserData().addAUser(OneOfUserSubTypes.person(person));
 
 ```curl
 curl --location 'https://api.staging.fiant.io/v1/users' \
---header 'x-pti-client-id: 9857ef90-22f7-4904-9085-df76ecbce59c' \
+--header 'x-pti-client-id: 00000000-0000-0000-0000-000000000000' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Date;' \
@@ -42,7 +42,7 @@ sdk.userAssessment().startUserAssessment(startUserAssessmentRequest);
 
 ```curl
 curl --location --request POST 'https://api.staging.fiant.io/v1/users/assessments' \
---header 'x-pti-client-id: 9857ef90-22f7-4904-9085-df76ecbce59c' \
+--header 'x-pti-client-id: 00000000-0000-0000-0000-000000000000' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Date;' \
@@ -68,7 +68,7 @@ curl --location --request POST 'https://api.staging.fiant.io/v1/users/assessment
 {
     "resourceType":"USER_ASSESSMENT",
     "requestId":"8457ef90-22f7-4904-9085-df76ecbce59c",
-    "clientId":"9857ef90-22f7-4904-9085-df76ecbce59c",
+    "clientId":"00000000-0000-0000-0000-000000000000",
     "userId":"USER_ID",
     "status":"ACCEPTED",
     "tier": "1"  
@@ -87,7 +87,7 @@ userAssessStatusObject.getAssessment().get(); //Accepted
 
 ```curl
 curl --location 'https://api.staging.fiant.io/v1//users/22232f61-91cc-4204-ab1e-1f308676f603/assessments' \
---header 'x-pti-client-id: 9857ef90-22f7-4904-9085-df76ecbce59c' \
+--header 'x-pti-client-id: 00000000-0000-0000-0000-000000000000' \
 --header 'Accept: application/json' \
 --header 'Date;' \
 --header 'x-pti-signature;'

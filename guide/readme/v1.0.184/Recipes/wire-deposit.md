@@ -12,7 +12,7 @@ Wallet createdWallet = sdk.wallets().createWallet(person.getId(), wallet);
 
 ```curl
 curl --location 'https://api.staging.fiant.io/v1/users/5tdqs6b4uuceqi-aigtg5o1og23zafbwil7kba8lq3iaxk2bibas5ms3smr9f1awsay0cat1an-8spmyn649j3ni0ewv6gfv7vv/wallets' \
---header 'x-pti-client-id: 9857ef90-22f7-4904-9085-df76ecbce59c' \
+--header 'x-pti-client-id: 00000000-0000-0000-0000-000000000000' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Date;' \
@@ -33,7 +33,7 @@ sdk.wallets().createWalletVirtualBankAccount(person.getId(),
 
 ```curl
 curl --location 'https://api.staging.fiant.io/v1/users/5tdqs6b4uuceqi-aigtg5o1og23zafbwil7kba8lq3iaxk2bibas5ms3smr9f1awsay0cat1an-8spmyn649j3ni0ewv6gfv7vv/wallets/1ede814a-a698-44ba-9050-da23e99de7ee/virtual-bank-account' \
---header 'x-pti-client-id: 9857ef90-22f7-4904-9085-df76ecbce59c' \
+--header 'x-pti-client-id: 00000000-0000-0000-0000-000000000000' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Date;' \
@@ -88,7 +88,7 @@ sdk.wallets().getWallet(person.getId(),
 
 ```curl
 curl --location --request GET 'https://api.staging.fiant.io/v1/users/:userId/wallets/1ede814a-a698-44ba-9050-da23e99de7ee' \
---header 'x-pti-client-id: 9857ef90-22f7-4904-9085-df76ecbce59c' \
+--header 'x-pti-client-id: 00000000-0000-0000-0000-000000000000' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Date;' \
