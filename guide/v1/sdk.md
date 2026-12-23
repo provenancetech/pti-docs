@@ -29,7 +29,7 @@ The `CLIENT_ID` must be set to the UUID provided by PTI when you did the [onboar
 
 The `GENERATE_TOKEN_ENDPOINT` should be set to the url of your backend that will proxy the generation of [single use tokens](auth.md#single-use-tokens)
 
-> **Warning:** that endpoint mints tokens using your credentials. Authenticate and authorize the caller on your backend before minting, and only mint payloads for that caller's own user/operation. The example backends in this repository are minimal illustrations and do not implement caller authentication — do not deploy them as-is.
+> **Warning:** that endpoint mints tokens using your credentials. Authenticate and authorize the caller on your backend before minting, and only mint payloads for that caller's own user/operation. The example backends in this repository are minimal illustrations and implement only a shared demo-token check — verify your caller's session/JWT in production and do not deploy them as-is.
 
 The `FIANT_DOMAIN` is the domain hosting PTI forms, corresponding to {env}. Use the field `fiantDomain` to specify one of the following:
 - dev.fiant.io (development)
