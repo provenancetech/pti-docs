@@ -16,9 +16,16 @@
     <div id="root"></div>
     <script async defer src="<%= REACT_APP_JS_SDK_URL %>"></script>
     <script>
+      // Demo only: set REACT_APP_EXAMPLE_AUTH_TOKEN (.env or shell env) to the same value as the backend EXAMPLE_AUTH_TOKEN env var.
+      // In production, send your logged-in user's access token instead.
+      const EXAMPLE_AUTH_TOKEN = "<%= REACT_APP_EXAMPLE_AUTH_TOKEN %>";
       fiantConfig = {
         clientId: "<%= REACT_APP_CLIENT_ID %>", //Use the clientId provided by the Fiant team
         generateTokenPath: "/generateToken", //Path to the endpoint on your backend to generate token
+        generateTokenOptions: {
+          headers: async () => ({ Authorization: `Bearer ${EXAMPLE_AUTH_TOKEN}` })
+        },
+        exampleAuthToken: EXAMPLE_AUTH_TOKEN,
         fiantFormsUrl: "<%= REACT_APP_FORMS_URL %>" //URL to the forms endpoint, typically https://forms.dev.fiant.io
       };
       window.fiantAsyncInit = function() {
