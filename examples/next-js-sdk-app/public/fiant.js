@@ -1,8 +1,13 @@
+const EXAMPLE_AUTH_TOKEN = "REPLACE_WITH_YOUR_EXAMPLE_AUTH_TOKEN"; // Demo only: match the backend EXAMPLE_AUTH_TOKEN env var. In production, send your logged-in user's access token instead.
+
 window.fiantAsyncInit = function() {
     console.log("Initializing Fiant Global Config");
     Fiant.init({
         clientId: "00000000-0000-0000-0000-000000000000",
-        generateTokenPath: "/api/generateToken"
+        generateTokenPath: "/api/generateToken",
+        generateTokenOptions: {
+            headers: async () => ({ Authorization: `Bearer ${EXAMPLE_AUTH_TOKEN}` })
+        }
     });
 }
 

@@ -39,6 +39,7 @@ python3 client_backend.py -sk <private_key> -pk <pti_public_key> -c <client id> 
 * `pti_public_key`: path to PTI's prod public key. That key should be used to verify the signatures of webhook calls made by PTT. This public key is the `utils/pti-prod-public.jwk` provided in this repository.
 * `client_id`: ID provided to you during onboarding. This ID must have been setup by PTI in the targeted environment.
 * `pti_api_url`: Root url of the targeted PTI API. E.g. `https://api.fiant.io/v1`
+* `EXAMPLE_AUTH_TOKEN` (env var or `-at`): demo bearer token the frontend must present to `/generateToken`. Set it to the same value as `EXAMPLE_AUTH_TOKEN` in `public/index.html`. In production, verify your caller's session/JWT on the backend instead of a shared demo token.
 
 
 ### Exposed endpoints
