@@ -28,9 +28,8 @@ socketio = SocketIO(app, cors_allowed_origins='*')
 
 def is_caller_authenticated():
     # Demo credential check: replace with verification of your caller's session/JWT in production.
-    authorization = request.headers.get('Authorization', '')
-    presented_token = authorization.removeprefix('Bearer ') if authorization.startswith('Bearer ') else ''
-    return presented_token != '' and hmac.compare_digest(presented_token, args.auth_token)
+    scheme, _, presented_token = request.headers.get('Authorization', '').partition(' ')
+    return scheme.lower() == 'bearer' and presented_token != '' and hmac.compare_digest(presented_token.encode('utf-8'), args.auth_token.encode('utf-8'))
 
 @app.route('/generateToken', methods=['POST'])
 def generate_token():
