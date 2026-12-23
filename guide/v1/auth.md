@@ -96,6 +96,8 @@ receive a JSON response containing `{"accessToken": "..."}`. The value of the `a
 
 The call to the `/auth/jwt` endpoint must be done via a signed request, so this means that you will need to have an endpoint in your own backend to proxy the request that will generate the auth token.
 
+Authenticate and authorize the caller before minting: your proxy endpoint is reachable from the browser, so without caller authentication anyone who can reach it can obtain single-use tokens that act as your account (restricted only to the URL supplied in the request payload). Only mint tokens for authenticated users of your application, restricted to that user's own operations.
+
 The following diagram illustrates the token generation process leading to an API call with a single use token.
 
 ```mermaid
